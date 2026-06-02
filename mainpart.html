@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry 💔</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f6efe7;
+    overflow-x:hidden;
+    color:#4d3c33;
+}
+
+/* BACKGROUND */
+.bg-slideshow{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    overflow:hidden;
+}
+
+.bg-slide{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    filter:blur(12px);
+    transform:scale(1.15);
+    opacity:0;
+    animation:fadeSlide 36s infinite;
+}
+
+.bg-slide:nth-child(1){background-image:url("photo1.jpg"); animation-delay:0s;}
+.bg-slide:nth-child(2){background-image:url("photo2.jpg"); animation-delay:6s;}
+.bg-slide:nth-child(3){background-image:url("photo3.jpg"); animation-delay:12s;}
+.bg-slide:nth-child(4){background-image:url("photo4.jpg"); animation-delay:18s;}
+.bg-slide:nth-child(5){background-image:url("photo5.jpg"); animation-delay:24s;}
+.bg-slide:nth-child(6){background-image:url("photo6.jpg"); animation-delay:30s;}
+
+.bg-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(246,239,231,0.78);
+    z-index:-2;
+}
+
+@keyframes fadeSlide{
+    0%{opacity:0;}
+    8%{opacity:1;}
+    25%{opacity:1;}
+    33%{opacity:0;}
+    100%{opacity:0;}
+}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    bottom:-30px;
+    color:#ff6b81;
+    animation:floatUp 6s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0) scale(1); opacity:1;}
+    to{transform:translateY(-110vh) scale(1.8); opacity:0;}
+}
+
+/* SECTIONS */
+.section{
+    padding:90px 20px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s ease;
+}
+
+.section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.title{
+    text-align:center;
+    font-size:2rem;
+    margin-bottom:35px;
+    color:#b87b5c;
+}
+
+/* GALLERY */
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+}
+
+.polaroid{
+    width:180px;
+    background:white;
+    padding:10px 10px 25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.4s;
+}
+
+.polaroid:nth-child(even){transform:rotate(3deg);}
+.polaroid:nth-child(odd){transform:rotate(-3deg);}
+
+.polaroid:hover{
+    transform:scale(1.08) rotate(0deg);
+}
+
+.polaroid img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
+
+/* NOTES */
+.notes{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.note{
+    width:220px;
+    background:#fffef9;
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.12);
+    position:relative;
+    text-align:center;
+}
+
+.note::before{
+    content:"📌";
+    position:absolute;
+    top:-12px;
+    left:10px;
+    font-size:20px;
+}
+
+/* MESSAGE */
+.message-card{
+    max-width:800px;
+    margin:auto;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.message-card p{
+    line-height:1.9;
+    margin-top:15px;
+}
+
+.message-card h2{
+    color:#ff6b81;
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#ff6b81;
+    color:white;
+    border:none;
+    padding:12px 16px;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    font-weight:600;
+    z-index: 100;
+}
+
+/* --- WELCOME SCREEN OVERLAY --- */
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #fff5f5 0%, #f6efe7 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s ease;
+}
+
+/* Floating aesthetic card holder */
+.welcome-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 35px 30px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(184, 123, 92, 0.1);
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+    animation: gentleFloat 4s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* FIXED GIF STYLE */
+.welcome-gif {
+    width: 100%;
+    max-width: 260px; /* Limits size to fit beautifully inside card */
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 20px; /* Rounds the corners of the GIF background box */
+    mix-blend-mode: multiply; /* Makes the white background transparent against the card */
+}
+
+.welcome-card h2 {
+    color: #b87b5c; 
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+/* High-Design Interactive Button */
+.welcome-btn {
+    background: linear-gradient(135deg, #ff6b81 0%, #ff4757 100%);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 107, 129, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    width: auto;
+    min-width: 200px;
+}
+
+/* Interactive shimmer glow effect on hover */
+.welcome-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255, 107, 129, 0.55);
+    background: linear-gradient(135deg, #ff7f93 0%, #ff4757 100%);
+}
+
+.welcome-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(255, 107, 129, 0.4);
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="welcomeOverlay" class="welcome-overlay">
+    <div class="welcome-card">
+        <!-- FIXED GIF ELEMENTS -->
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGFpbW1zdHhsMHNwc3pvaWFkNTI0ZHR5YzNsaGxuaHNueHd3MzNpdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Ie4CIIvQS0bk3zwZlM/giphy.gif" class="welcome-gif" alt="Biting Bears GIF">
+        
+        <h2>For You ❤️</h2>
+        <button class="welcome-btn" onclick="startEverything()">Open Message</button>
+    </div>
+</div>
+
+<div class="bg-slideshow">
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+</div>
+
+<div class="bg-overlay"></div>
+
+<audio id="bgMusic" loop autoplay muted>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Music: Off</button>
+
+<section class="section">
+    <h1 class="title">Beautiful You 💛</h1>
+
+    <div class="gallery">
+        <div class="polaroid"><img src="1.jpg" alt="Photo 1"></div>
+        <div class="polaroid"><img src="2.png" alt="Photo 2"></div>
+        <div class="polaroid"><img src="3.jpg" alt="Photo 3"></div>
+        <div class="polaroid"><img src="4.jpg" alt="Photo 4"></div>
+        <div class="polaroid"><img src="5.jpg" alt="Photo 5"></div>
+        <div class="polaroid"><img src="6.jpg" alt="Photo 6"></div>
+    </div>
+</section>
+
+<section class="section">
+    <h1 class="title">Things I Realized 🌷</h1>
+
+    <div class="notes">
+        <div class="note">I should have trusted you.</div>
+        <div class="note">I let jealousy control my thoughts.</div>
+        <div class="note">I hurt someone important to me.</div>
+        <div class="note">You deserved understanding, not doubt.</div>
+        <div class="note">I want to become better.</div>
+        <div class="note">I never wanted to lose you.</div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="message-card">
+        <h2>I'm Truly Sorry 💔</h2>
+
+        <div>
+            <p>I want to sincerely apologize to you for everything that I did wrong.</p>
+            <p>I’ve had time to think about my actions, and I can honestly say that I regret how I handled things. I let my emotions, overthinking, and jealousy take control of me instead of choosing to trust you and understand you properly. That was my mistake, and I take full responsibility for it.</p>
+            <p>I realize now that my behavior may have hurt you, confused you, or made you feel unappreciated. That is something I deeply regret, because you didn’t deserve to be treated that way. You deserved patience, respect, and understanding from me not doubt and emotional reactions.</p>
+            <p>What hurts me the most is knowing that I may have affected your feelings and the trust you had in me. I never intended to put you in a position where you felt misunderstood or unimportant. Even though my intentions were never to hurt you, I understand that intentions don’t erase the impact of actions.</p>
+            <p>I also want to admit that I wasn’t the best version of myself in those moments. Instead of communicating properly, I reacted emotionally. Instead of listening, I assumed things. And instead of trusting you, I let my insecurities take over. I see that clearly now, and I am truly sorry for it.</p>
+            <p>If I could go back and change how I acted, I would. I would choose to be calmer, more understanding, and more supportive. I would choose to talk things through properly instead of letting my emotions lead me in the wrong direction.</p>
+            <p>I am not asking you to forgive me immediately, and I am not expecting anything from you. I just want you to know that I understand my mistakes now, and I am genuinely trying to learn from them so I can become a better person in the future.</p>
+            <p>You mattered to me, and you still matter to me in the sense that I will always respect what we had and what I learned from it. I will carry this lesson with me so I don’t repeat the same mistakes again.</p>
+            <p>Thank you for reading this and for giving me the chance to express what I couldn’t say properly before.</p>
+            <p>That is why I made this website so you can see my effort, my sincerity, and how much I truly wanted to say this properly.</p>
+        </div>
+
+        <div class="footer-text" style="margin-top: 30px;">
+            Thank you for reading this ❤️
+        </div>
+    </div>
+</section>
+
+<script>
+/* HEARTS */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 350);
+
+/* SCROLL REVEAL */
+const reveal = () => {
+    document.querySelectorAll(".section").forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            section.classList.add("show");
+        }
+    });
+};
+window.addEventListener("scroll", reveal);
+
+/* MUSIC CONTROL */
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function startEverything() {
+    // Hide the welcome overlay smoothly with scale down
+    const overlay = document.getElementById("welcomeOverlay");
+    overlay.style.opacity = "0";
+    overlay.style.transform = "scale(0.96)";
+    setTimeout(() => overlay.remove(), 600);
+
+    // Unmute and play audio
+    music.muted = false;
+    music.play().then(() => {
+        musicBtn.innerText = "🎵 Music: On";
+    }).catch(err => console.log("Playback blocked:", err));
+
+    // Run layout reveal check
+    reveal();
+}
+
+function toggleMusic(){
+    if (!music.paused) {
+        music.pause();
+        musicBtn.innerText = "🎵 Music: Off";
+    } else {
+        music.muted = false;
+        music.play();
+        musicBtn.innerText = "🎵 Music: On";
+    }
+}
+
+// Global backup listener
+window.addEventListener("click", () => {
+    if(music.paused) {
+        music.muted = false;
+        music.play();
+        musicBtn.innerText = "🎵 Music: On";
+    }
+}, { once:true });
+</script>
+
+</body>
+</html>
